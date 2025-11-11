@@ -1,0 +1,53 @@
+﻿@model WeatherForecastApp.Models.WeatherViewModel
+@{
+    ViewData["Title"] = "Прогноз погоды";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Прогноз погоды</h2>
+
+    <form method="post" class="d-flex justify-content-center mb-4">
+        <input type="text" name="city" placeholder="Введите город" class="form-control w-50 me-2" />
+        <button type="submit" class="btn btn-primary">Показать</button>
+    </form>
+
+    @if (!string.IsNullOrEmpty(Model.Error))
+    {
+        <div class="alert alert-danger text-center">@Model.Error</div>
+    }
+
+    @if (Model.Current != null)
+    {
+        <div class="card shadow p-4 mb-4">
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center">
+                    <img src="https://openweathermap.org/img/w/@(Model.Current.Icon).png" alt="Погода" />
+                </div>
+                <div class="col-md-8">
+                    <h3>@Model.Current.City</h3>
+                    <p class="text-muted">@Model.Current.Date.ToString("dd.MM.yyyy")</p>
+                    <h5>@Model.Current.Description</h5>
+                    <p class="mb-1">Температура: <strong>@Model.Current.Temp°C</strong></p>
+                    <p class="mb-1">Мин: @Model.Current.TempMin°C | Макс: @Model.Current.TempMax°C</p>
+                    <p>Скорость ветра: @Model.Current.WindSpeed м/с</p>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="text-center mb-3">Почасовой прогноз</h4>
+        <div class="row justify-content-center">
+            @foreach (var hour in Model.Hourly)
+            {
+                <div class="col-md-2 col-sm-4 col-6 mb-3">
+                    <div class="card text-center shadow-sm p-2">
+                        <p class="fw-bold">@hour.Time</p>
+                        <img src="https://openweathermap.org/img/w/@(hour.Icon).png" alt="Иконка" />
+                        <p>@hour.Description</p>
+                        <p><strong>@hour.Temp°C</strong></p>
+                        <p class="text-muted">Ветер: @hour.WindSpeed м/с</p>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
